@@ -274,7 +274,8 @@
         mensaje += `🧾 *Referencia:* ${ref}\n`;
         mensaje += `📸 *Captura:* ${capturaCargada ? "Lista para adjuntar" : "Pendiente"}`;
 
-        const waUrl = "https://wa.me" + encodeURIComponent(mensaje);
+        const waUrl = "https://" + "wa.me/584128309081?text=" + encodeURIComponent(mensaje);
+        
         window.open(waUrl, '_blank');
     }
 </script>
