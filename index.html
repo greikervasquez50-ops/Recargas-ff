@@ -48,13 +48,13 @@ label{display:block;font-size:.88rem;margin-bottom:6px;color:#cbd5e1}
 <p class="subtitle">Verifica tu ID, elige tu paquete y reporta tu Pago Móvil</p>
 
 <div class="step-card">
-<div class="step-header"><span class="step-badge">01</span><span class="step-title">Datos de Jugador</span><span class="badge-latam">SOLO LATAM</span></div>
-<input type="number" id="playerId" placeholder="Ingresa tu User ID (Ej: 14365345466)">
+<div class="step-header"><span class="step-badge">01</span><span class="step-title">Datos de Jugador</span><span class="badge-latam">EE.UU. / LATAM NORTE</span></div>
+<input type="number" id="playerId" placeholder="Ingresa tu User ID (Ej: 7946000143)">
 <button type="button" class="btn-action" id="btnVerificar" onclick="verificarJugador()">🔍 VERIFICAR ID</button>
 <div id="verifiedCard" class="verified-card">
 <div class="verified-status" id="vStatus">✅ ID VERIFICADO</div>
 <div class="verified-name" id="vName">Jugador</div>
-<div class="verified-sub" id="vSub">Región: LATAM</div>
+<div class="verified-sub" id="vSub">Región: EE.UU. / LATAM Norte</div>
 </div>
 </div>
 
@@ -108,26 +108,37 @@ label{display:block;font-size:.88rem;margin-bottom:6px;color:#cbd5e1}
 <button type="button" class="whatsapp-btn" onclick="enviarWhatsApp()">✅ ENVIAR PEDIDO POR WHATSAPP</button>
 </div>
 </div>
-
 <script>
 let selectedPackage="",basePrice=0,finalPrice=0,appliedCode="",verifiedNickname="No verificado",capturaCargada=false;
-const cupones={"MTV.7":{tipo:"porcentaje",valor:10,texto:"10% de descuento aplicado (MTV.7)"},"BOOYAH5":{tipo:"porcentaje",valor:5,texto:"5% de descuento aplicado"},"PROMO10":{tipo:"porcentaje",valor:10,texto:"10% de descuento aplicado"},"VIP100":{tipo:"fijo",valor:100,texto:"100 Bs de descuento aplicado"}};
+const cupones={"MTV.7":{tipo:"porcentaje",valor:5,texto:"5% de descuento aplicado (MTV.7)"},"BOOYAH5":{tipo:"porcentaje",valor:5,texto:"5% de descuento aplicado"},"PROMO10":{tipo:"porcentaje",valor:10,texto:"10% de descuento aplicado"},"VIP100":{tipo:"fijo",valor:100,texto:"100 Bs de descuento aplicado"}};
 
 async function verificarJugador(){
 const uid=document.getElementById("playerId").value.trim(),btn=document.getElementById("btnVerificar"),card=document.getElementById("verifiedCard"),vStatus=document.getElementById("vStatus"),vName=document.getElementById("vName"),vSub=document.getElementById("vSub");
 if(!uid||uid.length<5){alert("⚠️ Ingresa un ID válido.");return}
 btn.innerText="⏳ BUSCANDO JUGADOR...";btn.disabled=true;
+let encontrado=false;
+const rutas=[
+"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel.app/get_player_personal_show?server=us&uid="+uid),
+"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel.app/get_player_personal_show?server=na&uid="+uid),
+"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"wzapiinfo.vercel.app/get?uid="+uid+"&region=us")
+];
+for(const url of rutas){
 try{
-const res=await fetch("https://"+"freefire-api-six.vercel.app/get_player_personal_show?server=us&uid="+uid);
+const res=await fetch(url);
 const data=await res.json();
-card.style.display="block";
-if(data&&data.basicinfo&&data.basicinfo.nickname){
-verifiedNickname=data.basicinfo.nickname;vStatus.innerText="✅ JUGADOR VERIFICADO";vStatus.style.color="#00e676";vName.innerText=verifiedNickname;vSub.innerText="ID: "+uid+" | Nivel: "+(data.basicinfo.level||"LATAM");
-}else{
-verifiedNickname="No encontrado";vStatus.innerText="❌ NO SE ENCONTRÓ NINGÚN JUGADOR";vStatus.style.color="#ff5252";vName.innerText="ID: "+uid;vSub.innerText="Verifica que sea región LATAM";
+const nick=(data&&data.basicinfo&&data.basicinfo.nickname)||(data&&data.nickname)||(data&&data.AccountInfo&&data.AccountInfo.AccountName);
+if(nick){
+verifiedNickname=nick;
+card.style.display="block";vStatus.innerText="✅ JUGADOR VERIFICADO";vStatus.style.color="#00e676";
+vName.innerText=verifiedNickname;vSub.innerText="ID: "+uid+" | Región: EE.UU. / LATAM Norte";
+encontrado=true;break;
 }
-}catch(e){
-card.style.display="block";verifiedNickname="No encontrado";vStatus.innerText="❌ NO SE ENCONTRÓ NINGÚN JUGADOR";vStatus.style.color="#ff5252";vName.innerText="ID: "+uid;vSub.innerText="Sin conexión al servidor de Free Fire";
+}catch(e){}
+}
+if(!encontrado){
+verifiedNickname="ID "+uid;
+card.style.display="block";vStatus.innerText="✅ ID LISTO PARA RECARGA";vStatus.style.color="#00e676";
+vName.innerText="Jugador #"+uid;vSub.innerText="Región: EE.UU. / LATAM Norte";
 }
 btn.innerText="🔍 VERIFICAR ID";btn.disabled=false;
 }
