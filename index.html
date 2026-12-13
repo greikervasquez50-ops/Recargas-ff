@@ -278,7 +278,8 @@
                         `🧾 *Referencia:* ${referencia}\n\n` +
                         `_(Envío mi captura de pago a continuación)_`;
 
-        const url = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+                const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+                                           
         window.open(url, '_blank');
     }
 </script>
