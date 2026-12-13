@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recargas Free Fire - Rápido y Seguro</title>
-    
-    
+    <script src="https://jsdelivr.net"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #0b0a14; color: #f8fafc; padding: 16px; display: flex; justify-content: center; }
@@ -90,195 +89,32 @@
         <div class="grid">
             <div class="item-btn" onclick="selectItem(this, 'Tarjeta Básica (80 💎)', 1000)"><span class="item-name">💳 Tarjeta Básica (80💎)</span><span class="item-price">1.000 Bs</span></div>
             <div class="item-btn" onclick="selectItem(this, 'Tarjeta Semanal (340 💎)', 2900)"><span class="item-name">💳 Tarjeta Semanal (340💎)</span><span class="item-price">2.900 Bs</span></div>
-            <div class="item-btn" onclick="selectItem(this, 'Tarjeta Mensual (1.800 💎)', 12000)"><span class="item-name">💳 Tarjeta Mensual (1.800💎)</span><span class="item-price">12.000 Bs</span></div>
-            <div class="item-btn" onclick="selectItem(this, 'Pase Booyah', 4000)"><span class="item-name">💳 Pase Booyah</span><span class="item-price">4.000 Bs</span></div>
-            <div class="item-btn" style="grid-column: span 2;" onclick="selectItem(this, 'Pase Nivel Completo', 5500)"><span class="item-name">🎟️ Pase Nivel Completo</span><span class="item-price">5.500 Bs</span></div>
+            <div class="item-btn" onclick="selectItem(this, 'Tarjeta Mensual (1.900 💎)', 12500)"><span class="item-name">💳 Tarjeta Mensual (1.900💎)</span><span class="item-price">12.500 Bs</span></div>
+            <div class="item-btn" onclick="selectItem(this, 'Pase Booyah', 2800)"><span class="item-name">🔥 Pase Booyah</span><span class="item-price">2.800 Bs</span></div>
+            <div class="item-btn" style="grid-column: span 2;" onclick="selectItem(this, 'Pase de Nivel', 1800)"><span class="item-name">⭐ Pase de Nivel</span><span class="item-price">1.800 Bs</span></div>
         </div>
-        <div class="sub-label">🏷️ Código de Descuento (Opcional)</div>
+
+        <div class="sub-label">🎟️ Código de Descuento</div>
         <div class="promo-row">
-            <input type="text" id="promoInput" placeholder="Ej: BOOYAH5">
+            <input type="text" id="promoInput" placeholder="Ingresa tu código (Ej: MTV.7)">
             <button type="button" class="btn-promo" onclick="aplicarDescuento()">APLICAR</button>
         </div>
         <div id="promoMsg" class="promo-msg"></div>
     </div>
-        <div class="step-card">
+
+    <div class="step-card">
         <div class="step-header">
             <span class="step-badge">03</span>
             <span class="step-title">Pago Móvil y Comprobante</span>
         </div>
-        <div id="totalBanner" class="total-banner">Selecciona un paquete arriba para ver el monto</div>
+
+        <div class="total-banner" id="totalBanner">💰 Selecciona un paquete arriba para ver el monto</div>
+
         <div class="pago-movil-box">
-            <strong style="color: #38bdf8;">📲 Datos Pago Móvil</strong>
-            <p><strong>Banco:</strong> Venezolano de Crédito (0104)</p>
-            <p><strong>Cédula:</strong> 32931505</p>
-            <p><strong>Teléfono:</strong> 04128309081</p>
-            <button type="button" class="copy-btn" onclick="copiarDatos()">📋 Copiar datos de pago</button>
+            <p><strong>🏦 Banco:</strong> Venezolano de Crédito (0104)</p>
+            <p><strong>🪪 Cédula:</strong> V-32.931.505</p>
+            <p><strong>📱 Teléfono:</strong> 0412-8309081</p>
+            <button type="button" class="copy-btn" onclick="copiarDatos()">📋 Copiar Datos de Pago Móvil</button>
         </div>
-        <input type="file" id="capturaInput" accept="image/*" style="display: none;" onchange="procesarCaptura(event)">
-        <div class="upload-box" onclick="document.getElementById('capturaInput').click()">
-            <div class="upload-title">📸 Sube la captura del pago</div>
-            <div class="upload-sub">Toca aquí para elegir el comprobante del banco</div>
-            <div class="ocr-badge">✨ LEEMOS LA REFERENCIA POR TI</div>
-            <img id="previewImg" alt="Vista previa">
-            <div id="ocrStatus"></div>
-        </div>
-        <label for="referencia">Número de referencia del pago:</label>
-        <input type="number" id="referencia" placeholder="Ej: 458912">
-        <button type="button" class="whatsapp-btn" onclick="enviarWhatsApp()">Enviar pedido a WhatsApp 📲</button>
-        <p class="note">⚠️ Recuerda adjuntar la imagen de la captura al abrirse el chat de WhatsApp.</p>
-    </div>
-</div>
 
-<script>
-    let selectedPackage = "";
-    let basePrice = 0;
-    let finalPrice = 0;
-    let appliedCode = "";
-    let verifiedNickname = "No verificado";
-    let capturaCargada = false;
-
-    async function verificarJugador() {
-        const uid = document.getElementById("playerId").value.trim();
-        const btn = document.getElementById("btnVerificar");
-        const card = document.getElementById("verifiedCard");
-        const vStatus = document.getElementById("vStatus");
-        const vName = document.getElementById("vName");
-        const vSub = document.getElementById("vSub");
-
-        if (uid.length < 8 || uid.length > 12) {
-            alert("Por favor ingresa un ID válido (entre 8 y 12 números).");
-            return;
-        }
-        btn.innerText = "⏳ BUSCANDO JUGADOR...";
-        btn.disabled = true;
-
-        try {
-            const apiUrl = "https://onrender.com" + uid + "&region=US";
-            const res = await fetch(apiUrl);
-            if (!res.ok) throw new Error("API ocupada");
-            const data = await res.json();
-            const nick = data?.basicInfo?.nickname || data?.nickname;
-            const level = data?.basicInfo?.level || data?.level || "N/A";
-
-            if (nick) {
-                verifiedNickname = nick;
-                vStatus.innerText = "✅ ID VERIFICADO";
-                vName.innerText = nick;
-                vSub.innerText = `ID: ${uid} • Nivel ${level}`;
-                card.style.display = "block";
-            } else {
-                throw new Error("Sin datos");
-            }
-        } catch (e) {
-            verifiedNickname = "Confirmado por cliente";
-            vStatus.innerText = "⚠️ ID LISTO (Verifica los números)";
-            vName.innerText = `ID: ${uid}`;
-            vSub.innerText = "Confirma que los números sean exactos antes de pagar.";
-            card.style.display = "block";
-        } finally {
-            btn.innerText = "🔍 VERIFICAR ID";
-            btn.disabled = false;
-        }
-    }
-
-    function selectItem(el, name, price) {
-        document.querySelectorAll('.item-btn').forEach(b => b.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedPackage = name;
-        basePrice = price;
-        recalcularTotal();
-    }
-
-    const cupones = {
-        "BOOYAH5": { tipo: "porcentaje", valor: 5, texto: "5% de descuento aplicado" },
-        "PROMO10": { tipo: "porcentaje", valor: 10, texto: "10% de descuento aplicado" },
-        "VIP100":  { tipo: "fijo", valor: 100, texto: "100 Bs de descuento aplicado" }
-    };
-
-    function aplicarDescuento() {
-        const code = document.getElementById("promoInput").value.trim().toUpperCase();
-        const msg = document.getElementById("promoMsg");
-        if (!code) { alert("Escribe un código promocional primero."); return; }
-
-        if (cupones[code]) {
-            appliedCode = code;
-            msg.style.display = "block";
-            msg.style.color = "#00e676";
-            msg.innerText = "✅ " + cupones[code].texto;
-        } else {
-            appliedCode = "";
-            msg.style.display = "block";
-            msg.style.color = "#ff5252";
-            msg.innerText = "❌ Código inválido o expirado";
-        }
-        recalcularTotal();
-    }
-
-    function recalcularTotal() {
-        const banner = document.getElementById("totalBanner");
-        if (basePrice === 0) return;
-        finalPrice = basePrice;
-        if (appliedCode && cupones[appliedCode]) {
-            const c = cupones[appliedCode];
-            finalPrice = c.tipo === "porcentaje"
-                ? Math.round(basePrice - (basePrice * c.valor / 100))
-                : Math.max(0, basePrice - c.valor);
-        }
-        const formatoBs = finalPrice.toLocaleString('es-VE');
-        banner.innerHTML = `💰 Monto exacto a pagar: <span style="color:#fff; font-size:1.1rem;">${formatoBs} Bs</span>`;
-    }
-
-    function copiarDatos() {
-        navigator.clipboard.writeText("0104\n32931505\n04128309081").then(() => {
-            alert("¡Datos de Pago Móvil copiados!");
-        });
-    }
-
-    function procesarCaptura(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        capturaCargada = true;
-        const preview = document.getElementById("previewImg");
-        const status = document.getElementById("ocrStatus");
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = "block";
-        status.innerText = "⏳ Leyendo número de referencia en la captura...";
-
-        Tesseract.recognize(file, 'spa').then(({ data: { text } }) => {
-            const numeros = text.match(/\b\d{4,12}\b/g);
-            if (numeros && numeros.length > 0) {
-                const posibleRef = numeros.sort((a, b) => b.length - a.length)[0];
-                document.getElementById("referencia").value = posibleRef;
-                status.innerText = `✅ Referencia detectada: ${posibleRef} (Verifica que sea correcta)`;
-            } else {
-                status.innerText = "⚠️ Captura cargada. Escribe la referencia manualmente abajo.";
-            }
-        }).catch(() => {
-            status.innerText = "⚠️ Captura cargada. Escribe la referencia manualmente abajo.";
-        });
-    }
-
-    function enviarWhatsApp() {
-        const uid = document.getElementById("playerId").value.trim();
-        const ref = document.getElementById("referencia").value.trim();
-        if (!uid) { alert("Por favor ingresa tu ID de Free Fire."); return; }
-        if (!selectedPackage) { alert("Por favor selecciona un paquete."); return; }
-        if (!ref) { alert("Por favor ingresa el número de referencia del Pago Móvil."); return; }
-
-        const formatoBs = finalPrice.toLocaleString('es-VE');
-        let mensaje = `💎 *NUEVO PEDIDO FREE FIRE* 💎\n\n`;
-        mensaje += `👤 *ID Jugador:* ${uid}\n`;
-        mensaje += `🎮 *Nombre:* ${verifiedNickname}\n`;
-        mensaje += `📦 *Paquete:* ${selectedPackage}\n`;
-        if (appliedCode) mensaje += `🏷️ *Cupón aplicado:* ${appliedCode}\n`;
-        mensaje += `💰 *Monto pagado:* ${formatoBs} Bs\n`;
-        mensaje += `🧾 *Referencia:* ${ref}\n`;
-        mensaje += `📸 *Captura:* ${capturaCargada ? "Lista para adjuntar" : "Pendiente"}`;
-
-        const waUrl = "https://" + "wa.me/584128309081?text=" + encodeURIComponent(mensaje);
         
-        window.open(waUrl, '_blank');
-    }
-</script>
-</body>
-</html>
