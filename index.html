@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recargas Free Fire - Rápido y Seguro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            color: #f59e0b;
+            margin: 20px 0 10px 0;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 5px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .item-btn {
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            color: #f8fafc;
+            padding: 12px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .item-btn:hover {
+            border-color: #38bdf8;
+        }
+        .item-btn.selected {
+            border-color: #22c55e;
+            background-color: #14532d;
+        }
+        .item-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .item-price {
+            color: #38bdf8;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .pago-movil-box {
+            background-color: #0f172a;
+            border: 1px dashed #38bdf8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .pago-movil-box p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+        .copy-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        .form-group {
+            margin-top: 15px;
+        }
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            font-size: 1rem;
+        }
+        input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #16a34a;
+        }
+        .note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💎 Recargas Free Fire 💎</h1>
+    <p class="subtitle">Selecciona tu paquete, realiza el Pago Móvil y reporta tu compra</p>
+
+    <div class="section-title">💎 Diamantes</div>
+    <div class="grid">
+        <div class="item-btn" onclick="selectItem(this, '110 Diamantes', '1.400 Bs')">
+            <span class="item-name">🔹 110 💎</span>
+            <span class="item-price">1.400 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '220 Diamantes', '2.300 Bs')">
+            <span class="item-name">🔹 220 💎</span>
+            <span class="item-price">2.300 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '341 Diamantes', '3.300 Bs')">
+            <span class="item-name">🔹 341 💎</span>
+            <span class="item-price">3.300 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '572 Diamantes', '4.850 Bs')">
+            <span class="item-name">🔹 572 💎</span>
+            <span class="item-price">4.850 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '1.166 Diamantes', '8.800 Bs')">
+            <span class="item-name">🔹 1.166 💎</span>
+            <span class="item-price">8.800 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '2.398 Diamantes', '16.800 Bs')">
+            <span class="item-name">🔹 2.398 💎</span>
+            <span class="item-price">16.800 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '6.160 Diamantes', '47.000 Bs')">
+            <span class="item-name">🔹 6.160 💎</span>
+            <span class="item-price">47.000 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, '12.320 Diamantes', '87.000 Bs')">
+            <span class="item-name">🔷 12.320 💎</span>
+            <span class="item-price">87.000 Bs</span>
+        </div>
+    </div>
+
+    <div class="section-title">💳 Tarjetas y Pases</div>
+    <div class="grid">
+        <div class="item-btn" onclick="selectItem(this, 'Tarjeta Básica (80 💎)', '1.000 Bs')">
+            <span class="item-name">💳 Tarjeta Básica (80💎)</span>
+            <span class="item-price">1.000 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, 'Tarjeta Semanal (340 💎)', '2.900 Bs')">
+            <span class="item-name">💳 Tarjeta Semanal (340💎)</span>
+            <span class="item-price">2.900 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, 'Tarjeta Mensual (1.800 💎)', '12.000 Bs')">
+            <span class="item-name">💳 Tarjeta Mensual (1.800💎)</span>
+            <span class="item-price">12.000 Bs</span>
+        </div>
+        <div class="item-btn" onclick="selectItem(this, 'Pase Booyah', '4.000 Bs')">
+            <span class="item-name">💳 Pase Booyah</span>
+            <span class="item-price">4.000 Bs</span>
+        </div>
+        <div class="item-btn" style="grid-column: span 2;" onclick="selectItem(this, 'Pase Nivel Completo', '5.500 Bs')">
+            <span class="item-name">🎟️ Pase Nivel Completo</span>
+            <span class="item-price">5.500 Bs</span>
+        </div>
+    </div>
+
+    <div class="pago-movil-box">
+        <strong style="color: #38bdf8;">📲 Datos Pago Móvil</strong>
+        <p><strong>Banco:</strong> Venezolano de Crédito (0104)</p>
+        <p><strong>Cédula:</strong> 32931505</p>
+        <p><strong>Teléfono:</strong> 04128309081</p>
+        <button class="copy-btn" onclick="copiarDatos()">📋 Copiar datos de pago</button>
+    </div>
+
+    <div class="form-group">
+        <label for="playerId">1. ID de la cuenta a recargar:</label>
+        <input type="number" id="playerId" placeholder="Ej: 123456789" required>
+    </div>
+
+    <div class="form-group">
+        <label for="referencia">2. Últimos dígitos de la referencia del Pago Móvil:</label>
+        <input type="number" id="referencia" placeholder="Ej: 4589" required>
+    </div>
+
+    <button class="whatsapp-btn" onclick="enviarWhatsApp()">Enviar pedido a WhatsApp 📲</button>
+    <p class="note">⚠️ Recuerda adjuntar la captura de pantalla del pago al abrirse el chat de WhatsApp.</p>
+</div>
+
+<script>
+    let selectedPackage = "";
+    let selectedPrice = "";
+
+    function selectItem(element, pkg, price) {
+        document.querySelectorAll('.item-btn').forEach(btn => btn.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedPackage = pkg;
+        selectedPrice = price;
+    }
+
+    function copiarDatos() {
+        const texto = "0104\n32931505\n04128309081";
+        navigator.clipboard.writeText(texto).then(() => {
+            alert("¡Datos de Pago Móvil copiados!");
+        });
+    }
+
+    function enviarWhatsApp() {
+        const playerId = document.getElementById('playerId').value.trim();
+        const referencia = document.getElementById('referencia').value.trim();
+
+        if (!selectedPackage) {
+            alert("Por favor, selecciona un paquete de diamantes o tarjeta.");
+            return;
+        }
+        if (!playerId) {
+            alert("Por favor, ingresa el ID de la cuenta que vas a recargar.");
+            return;
+        }
+        if (!referencia) {
+            alert("Por favor, ingresa el número de referencia de tu Pago Móvil.");
+            return;
+        }
+
+        const telefono = "584128309081";
+        const mensaje = `¡Hola! Quiero realizar una recarga de Free Fire 💎\n\n` +
+                        `📦 *Paquete:* ${selectedPackage}\n` +
+                        `💵 *Monto:* ${selectedPrice}\n` +
+                        `🆔 *ID Jugador:* ${playerId}\n` +
+                        `🧾 *Referencia:* ${referencia}\n\n` +
+                        `_(Envío mi captura de pago a continuación)_`;
+
+        const url = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+  </html>
+  
