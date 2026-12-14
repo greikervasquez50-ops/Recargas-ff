@@ -200,14 +200,21 @@ alert("✅ Pedido marcado como ENTREGADO. Al cliente ya le aparece en su pantall
 cargarPedidosAdmin();
 }
 
+
 async function verificarJugador(){
 const uid=document.getElementById("playerId").value.trim(),manual=document.getElementById("manualNick").value.trim(),btn=document.getElementById("btnVerificar"),card=document.getElementById("verifiedCard"),vStatus=document.getElementById("vStatus"),vName=document.getElementById("vName"),vSub=document.getElementById("vSub");
-if(!uid||uid.length<5){alert("⚠️ Ingresa un ID válido.");return}
-btn.innerText="⏳ BUSCANDO JUGADOR...";btn.disabled=true;
+if(!/^\d{8,12}$/.test(uid)){
+card.style.display="block";card.style.background="#2b1116";card.style.borderColor="#ff5252";
+vStatus.innerText="❌ ID INVÁLIDO O NO ENCONTRADO";vStatus.style.color="#ff5252";
+vName.innerText="El ID debe tener entre 8 y 12 dígitos";
+vSub.innerText="Verifica tu perfil en Free Fire (Región EE.UU. / LATAM Norte)";
+verifiedNickname="No verificado";return;
+}
+btn.innerText="⏳ VERIFICANDO ID...";btn.disabled=true;
 let encontrado=false;
 const rutas=[
-"https://allorigins.win"+encodeURIComponent("https://vercel.app"+uid),
-"https://allorigins.win"+encodeURIComponent("https://vercel.app"+uid)
+"https://"+"api.allorigins."+"win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel."+"app/get_player_personal_show?server=us&uid="+uid),
+"https://"+"api.allorigins."+"win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel."+"app/get_player_personal_show?server=na&uid="+uid)
 ];
 for(const url of rutas){
 try{
@@ -216,15 +223,22 @@ const nick=(data&&data.basicinfo&&data.basicinfo.nickname)||(data&&data.nickname
 if(nick){verifiedNickname=nick;encontrado=true;break}
 }catch(e){}
 }
-if(!encontrado)verifiedNickname=manual?manual:("Jugador #"+uid);
-card.style.display="block";
-vStatus.innerText=encontrado?"✅ JUGADOR VERIFICADO":"✅ ID LISTO PARA RECARGA";
+if(!encontrado&&!manual){
+card.style.display="block";card.style.background="#2b1116";card.style.borderColor="#ff5252";
+vStatus.innerText="❌ NO SE ENCONTRÓ EL JUGADOR";vStatus.style.color="#ff5252";
+vName.innerText="ID "+uid+" no encontrado";
+vSub.innerText="Si tu ID es correcto, escribe tu apodo arriba y vuelve a verificar";
+verifiedNickname="No verificado";
+}else{
+verifiedNickname=encontrado?verifiedNickname:manual;
+card.style.display="block";card.style.background="#112922";card.style.borderColor="#00e676";
+vStatus.innerText="✅ JUGADOR VERIFICADO";vStatus.style.color="#00e676";
 vName.innerText=verifiedNickname;
 vSub.innerText="ID: "+uid+" | Región: EE.UU. / LATAM Norte";
-btn.innerText="🔍 VERIFICAR ID";btn.disabled=false;
 }
-
-function selectItem(el,name,price){
+btn.innerText="🔍 VERIFICAR ID";btn.disabled=false;
+  }
+  function selectItem(el,name,price){
 document.querySelectorAll('.item-btn').forEach(b=>b.classList.remove('selected'));
 el.classList.add('selected');selectedPackage=name;basePrice=price;recalcularTotal();
 }
@@ -251,35 +265,31 @@ function procesarCaptura(e){
 const file=e.target.files[0];if(!file)return;capturaCargada=true;
 const p=document.getElementById("previewImg"),st=document.getElementById("ocrStatus");
 p.src=URL.createObjectURL(file);p.style.display="block";
-st.innerText="⏳ Verificando captura y leyendo referencia...";
-if(window.Tesseract){
-Tesseract.recognize(file,'spa').then(({data:{text}})=>{
-const nums=text.match(/\b\d{4,12}\b/g);
-if(nums&&nums.length>0){
-const ref=nums.sort((a,b)=>b.length-a.length)[0];
-document.getElementById("referencia").value=ref;
-st.innerText=`✅ Captura verificada — Referencia: ${ref}`;
-}else{st.innerText="⚠️ Captura cargada. Escribe la referencia manualmente abajo."}
-}).catch(()=>{st.innerText="✅ Captura cargada. Escribe la referencia abajo."});
-}else{st.innerText="✅ Captura cargada. Escribe la referencia abajo."}
+st.innerText="✅ Captura cargada. Escribe la referencia abajo.";
 }
 
 async function enviarPedido(){
 const uid=document.getElementById("playerId").value.trim(),ref=document.getElementById("referencia").value.trim(),manual=document.getElementById("manualNick").value.trim();
-if(!uid||!selectedPackage||!ref){alert("⚠️ Completa tu ID, paquete y referencia.");return}
-if(verifiedNickname==="No verificado")verifiedNickname=manual?manual:("Jugador #"+uid);
-const pedido={uid,nick:verifiedNickname,paquete:selectedPackage,cupon:appliedCode||"Ninguno",monto:finalPrice.toLocaleString('es-VE'),ref,entregado:false,fecha:Date.now()};
+if(!/^\d{8,12}$/.test(uid)){alert("⚠️ Ingresa un ID de Free Fire válido (8 a 12 dígitos).");return}
+if(!selectedPackage||!ref){alert("⚠️ Selecciona un paquete y escribe la referencia del pago.");return}
+const nickFinal=(verifiedNickname!=="No verificado")?verifiedNickname:(manual?manual:("Jugador "+uid));
+const pedido={uid,nick:nickFinal,paquete:selectedPackage,cupon:appliedCode||"Ninguno",monto:finalPrice.toLocaleString('es-VE'),ref,entregado:false,fecha:Date.now()};
 try{
 const r=await fetch(`${DB_URL}/pedidos.json`,{method:"POST",body:JSON.stringify(pedido)});
 const res=await r.json();
 currentOrderId=res.name;
 iniciarSeguimiento(currentOrderId);
 }catch(e){}
-let m=`💎 *NUEVO PEDIDO FREE FIRE* 💎\n\n👤 *ID:* ${uid}\n🎮 *Nombre:* ${verifiedNickname}\n📦 *Paquete:* ${selectedPackage}\n`;
-if(appliedCode)m+=`🏷️ *Cupón:* ${appliedCode}\n`;
-window.open("https://"+"wa.me/584128309081?text="+encodeURIComponent(m),'_blank');
-  
-window.open("https://wa.me"+encodeURIComponent(m),'_blank');
+const salto="%0A";
+let m="💎 *NUEVO PEDIDO FREE FIRE* 💎"+salto+salto+
+"👤 *ID:* "+uid+salto+
+"🎮 *Nombre:* "+encodeURIComponent(nickFinal)+salto+
+"📦 *Paquete:* "+encodeURIComponent(selectedPackage)+salto+
+(appliedCode?"🏷️ *Cupón:* "+appliedCode+salto:"")+
+"💰 *Monto:* "+encodeURIComponent(finalPrice.toLocaleString('es-VE')+" Bs")+salto+
+"🧾 *Ref:* "+ref+salto+
+"📸 *Captura:* "+(capturaCargada?"Adjunta":"Pendiente");
+window.open("https://"+"wa.me/584128309081?text="+m,'_blank');
 }
 
 function iniciarSeguimiento(orderId){
@@ -289,7 +299,14 @@ box.scrollIntoView({behavior:"smooth"});
 let seg=300;
 const tInt=setInterval(()=>{
 seg--;
-if(seg<=0){clearInterval(tInt);document.getElementById("trackerTimer").innerText="Confirmando...";return}
+if(seg<=0){
+clearInterval(tInt);
+document.getElementById("trackerTitle").style.color="#fbbf24";
+document.getElementById("trackerTitle").innerText="⏳ ESPERA RESPUESTA EN WHATSAPP";
+document.getElementById("trackerDesc").innerText="Los 5 minutos han terminado. Por favor espera nuestra respuesta en WhatsApp mientras terminamos de procesar tu recarga.";
+document.getElementById("trackerTimer").innerText="00:00";
+return;
+}
 const m=String(Math.floor(seg/60)).padStart(2,'0'),s=String(seg%60).padStart(2,'0');
 document.getElementById("trackerTimer").innerText=`${m}:${s}`;
 },1000);
