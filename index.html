@@ -4,22 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recargas Free Fire - Rápido y Seguro</title>
+<script src="https://jsdelivr.net"></script>
+  
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
 body{background:#0b0a14;color:#f8fafc;padding:16px;display:flex;justify-content:center}
 .container{max-width:500px;width:100%;background:#131124;border:1px solid #2d2654;border-radius:18px;padding:20px}
-h1{text-align:center;color:#38bdf8;font-size:1.5rem;margin-bottom:4px}
-.subtitle{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:18px}
+h1{text-align:center;color:#38bdf8;font-size:1.5rem;margin-bottom:4px;user-select:none;cursor:pointer}
+.subtitle{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:12px}
+.status-bar{padding:10px 14px;border-radius:12px;text-align:center;font-size:.85rem;font-weight:700;margin-bottom:16px;border:1px solid}
+.status-online{background:rgba(0,230,118,.12);color:#00e676;border-color:#00e676}
+.status-offline{background:rgba(255,82,82,.12);color:#ff5252;border-color:#ff5252}
 .step-card{background:#191630;border:1px solid #2f2859;border-radius:14px;padding:15px;margin-bottom:16px}
 .step-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .step-badge{background:#2b2452;color:#a29bfe;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:7px;border:1px solid #4c408c}
 .step-title{font-size:1rem;font-weight:700;color:#fff}
-.badge-latam{background:rgba(255,165,0,.15);color:#ffa726;border:1px solid #ffa726;font-size:.7rem;padding:2px 6px;border-radius:6px;margin-left:auto}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #3c326e;background:#0c0a18;color:#fff;font-size:1rem}
-.btn-action{width:100%;padding:12px;border-radius:10px;border:1px solid #6c5ce7;background:#231d47;color:#c4b5fd;font-weight:700;cursor:pointer;margin-top:10px}
+.badge-latam{background:rgba(255,165,0,.15);color:#ffa726;border:1px solid #ffa726;font-size:.68rem;padding:2px 6px;border-radius:6px;margin-left:auto}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #3c326e;background:#0c0a18;color:#fff;font-size:1rem;margin-bottom:8px}
+.btn-action{width:100%;padding:12px;border-radius:10px;border:1px solid #6c5ce7;background:#231d47;color:#c4b5fd;font-weight:700;cursor:pointer}
 .verified-card{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#112922;border:1px solid #00e676}
 .verified-status{color:#00e676;font-size:.75rem;font-weight:700}
-.verified-name{font-size:1.2rem;font-weight:700;color:#fff;margin:3px 0}
+.verified-name{font-size:1.15rem;font-weight:700;color:#fff;margin:3px 0}
 .verified-sub{font-size:.8rem;color:#cbd5e1}
 .sub-label{font-size:.9rem;color:#f59e0b;margin:14px 0 8px;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -28,7 +33,7 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #3c326e;backgr
 .item-name{font-weight:700;font-size:.88rem;display:block;margin-bottom:3px}
 .item-price{color:#38bdf8;font-size:.88rem;font-weight:700}
 .promo-row{display:flex;gap:8px;margin-top:8px}
-.promo-row input{text-transform:uppercase}
+.promo-row input{text-transform:uppercase;margin-bottom:0}
 .btn-promo{padding:0 15px;border-radius:10px;border:1px solid #6c5ce7;background:#231d47;color:#fff;font-weight:700;cursor:pointer}
 .promo-msg{font-size:.8rem;margin-top:6px;display:none}
 .total-banner{background:#251d11;border:1px solid #f59e0b;color:#fbbf24;padding:10px;border-radius:10px;text-align:center;font-weight:700;margin-bottom:12px}
@@ -39,26 +44,40 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #3c326e;backgr
 #previewImg{max-width:100%;max-height:170px;border-radius:8px;margin:10px auto 0;display:none}
 #ocrStatus{font-size:.8rem;color:#38bdf8;margin-top:6px;font-weight:700}
 label{display:block;font-size:.88rem;margin-bottom:6px;color:#cbd5e1}
-.whatsapp-btn{width:100%;background:#22c55e;color:#fff;border:none;padding:14px;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:12px}
+.whatsapp-btn{width:100%;background:#22c55e;color:#fff;border:none;padding:14px;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:6px}
+.order-tracker{display:none;background:#111d2e;border:2px solid #38bdf8;border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.tracker-done{background:#112922!important;border-color:#00e676!important}
+.admin-panel{display:none;background:#1e162b;border:2px solid #f59e0b;border-radius:14px;padding:15px;margin-bottom:16px}
+.admin-order{background:#0c0a18;border:1px solid #3c326e;border-radius:10px;padding:10px;margin-top:8px;font-size:.82rem}
+.btn-sm{padding:6px 10px;border-radius:6px;border:none;font-weight:700;cursor:pointer;margin-top:6px;margin-right:5px}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>💎 Recargas Free Fire 💎</h1>
+<h1 id="mainTitle" onclick="abrirAdmin()">💎 Recargas Free Fire 💎</h1>
 <p class="subtitle">Verifica tu ID, elige tu paquete y reporta tu Pago Móvil</p>
+<div id="statusBar" class="status-bar status-online">🟢 EN LÍNEA — Entrega estimada en 5 minutos ⚡</div>
+
+<div id="adminPanel" class="admin-panel">
+<div style="font-weight:700;color:#fbbf24;margin-bottom:8px">⚙️ PANEL DE ADMINISTRADOR</div>
+<button type="button" class="btn-sm" style="background:#00e676;color:#000" onclick="cambiarEstado(true)">🟢 Ponerme En Línea</button>
+<button type="button" class="btn-sm" style="background:#ff5252;color:#fff" onclick="cambiarEstado(false)">🔴 Ponerme Ausente</button>
+<div style="font-weight:700;color:#fff;margin-top:12px">📋 Pedidos Recientes:</div>
+<div id="listaPedidos">Cargando pedidos...</div>
+</div>
 
 <div class="step-card">
 <div class="step-header"><span class="step-badge">01</span><span class="step-title">Datos de Jugador</span><span class="badge-latam">EE.UU. / LATAM NORTE</span></div>
 <input type="number" id="playerId" placeholder="Ingresa tu User ID (Ej: 7946000143)">
+<input type="text" id="manualNick" placeholder="Tu apodo en el juego (Opcional si no carga)">
 <button type="button" class="btn-action" id="btnVerificar" onclick="verificarJugador()">🔍 VERIFICAR ID</button>
 <div id="verifiedCard" class="verified-card">
 <div class="verified-status" id="vStatus">✅ ID VERIFICADO</div>
 <div class="verified-name" id="vName">Jugador</div>
 <div class="verified-sub" id="vSub">Región: EE.UU. / LATAM Norte</div>
 </div>
-</div>
-
-<div class="step-card">
+  </div>
+  <div class="step-card">
 <div class="step-header"><span class="step-badge">02</span><span class="step-title">Selecciona tu Paquete</span></div>
 <div class="sub-label">💎 Diamantes</div>
 <div class="grid">
@@ -99,47 +118,105 @@ label{display:block;font-size:.88rem;margin-bottom:6px;color:#cbd5e1}
 <div class="upload-box" onclick="document.getElementById('fileInput').click()">
 <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="procesarCaptura(event)">
 <div style="font-weight:700;color:#fff">📸 Subir captura del Pago Móvil</div>
-<div style="font-size:.78rem;color:#94a3b8">Toca aquí para seleccionar la imagen</div>
+<div style="font-size:.78rem;color:#94a3b8">Lectura automática de referencia</div>
 <img id="previewImg" alt="Comprobante">
 <div id="ocrStatus"></div>
 </div>
 <label>Número de referencia del pago:</label>
 <input type="number" id="referencia" placeholder="Ej: 48291034">
-<button type="button" class="whatsapp-btn" onclick="enviarWhatsApp()">✅ ENVIAR PEDIDO POR WHATSAPP</button>
+<button type="button" class="whatsapp-btn" onclick="enviarPedido()">✅ ENVIAR PEDIDO Y REPORTAR</button>
+
+<div id="orderTracker" class="order-tracker">
+<div id="trackerIcon" style="font-size:2rem;margin-bottom:6px">⏳</div>
+<div id="trackerTitle" style="font-weight:700;font-size:1.05rem;color:#38bdf8">PEDIDO EN PROCESO</div>
+<div id="trackerDesc" style="font-size:.85rem;color:#cbd5e1;margin-top:4px">Tu recarga se entregará en aproximadamente <strong>5 minutos</strong>. Mantén esta página abierta para ver la confirmación.</div>
+<div id="trackerTimer" style="font-size:1.2rem;font-weight:700;color:#fbbf24;margin-top:8px">05:00</div>
 </div>
 </div>
-<script>
-let selectedPackage="",basePrice=0,finalPrice=0,appliedCode="",verifiedNickname="No verificado",capturaCargada=false;
+                                                                                                                                         </div>
+  const DB_URL="https://"+"https://firebaseio.com";
+  
+const DB_URL="https://firebaseio.com";
+const ADMIN_PASS="2026";
+let selectedPackage="",basePrice=0,finalPrice=0,appliedCode="",verifiedNickname="No verificado",capturaCargada=false,currentOrderId=null,adminClicks=0;
 const cupones={"MTV.7":{tipo:"porcentaje",valor:5,texto:"5% de descuento aplicado (MTV.7)"},"BOOYAH5":{tipo:"porcentaje",valor:5,texto:"5% de descuento aplicado"},"PROMO10":{tipo:"porcentaje",valor:10,texto:"10% de descuento aplicado"},"VIP100":{tipo:"fijo",valor:100,texto:"100 Bs de descuento aplicado"}};
 
+async function cargarEstadoTienda(){
+try{
+const r=await fetch(`${DB_URL}/estado.json`);
+const online=await r.json();
+const bar=document.getElementById("statusBar");
+if(online===false){
+bar.className="status-bar status-offline";
+bar.innerText="🔴 NO ME ENCUENTRO — Espera mi respuesta, tu pedido quedará guardado";
+}else{
+bar.className="status-bar status-online";
+bar.innerText="🟢 EN LÍNEA — Entrega estimada en 5 minutos ⚡";
+}
+}catch(e){}
+}
+cargarEstadoTienda();
+setInterval(cargarEstadoTienda,8000);
+
+function abrirAdmin(){
+adminClicks++;
+if(adminClicks>=5||location.search.includes("admin=1")){
+adminClicks=0;
+const p=prompt("🔐 Clave de Administrador:");
+if(p===ADMIN_PASS){
+document.getElementById("adminPanel").style.display="block";
+cargarPedidosAdmin();
+}else if(p!==null){alert("❌ Clave incorrecta");}
+}
+}
+
+async function cambiarEstado(online){
+await fetch(`${DB_URL}/estado.json`,{method:"PUT",body:JSON.stringify(online)});
+cargarEstadoTienda();
+alert(online?"✅ Ahora apareces EN LÍNEA":"🔴 Ahora apareces AUSENTE");
+}
+
+async function cargarPedidosAdmin(){
+const cont=document.getElementById("listaPedidos");
+try{
+const r=await fetch(`${DB_URL}/pedidos.json`);
+const data=await r.json();
+if(!data){cont.innerHTML="No hay pedidos aún.";return}
+cont.innerHTML="";
+Object.keys(data).reverse().slice(0,15).forEach(k=>{
+const o=data[k];
+cont.innerHTML+=`<div class="admin-order"><strong>${o.nick}</strong> (ID: ${o.uid})<br>📦 ${o.paquete} — 💰 ${o.monto} Bs<br>🧾 Ref: ${o.ref} | Estado: <b>${o.entregado?"✅ ENTREGADO":"⏳ PENDIENTE"}</b><br>${!o.entregado?`<button class="btn-sm" style="background:#00e676;color:#000" onclick="marcarEntregado('${k}')">✅ Marcar Entregado</button>`:""}</div>`;
+});
+}catch(e){cont.innerText="Error cargando pedidos."}
+}
+
+async function marcarEntregado(key){
+await fetch(`${DB_URL}/pedidos/${key}/entregado.json`,{method:"PUT",body:"true"});
+alert("✅ Pedido marcado como ENTREGADO. Al cliente ya le aparece en su pantalla.");
+cargarPedidosAdmin();
+}
+
 async function verificarJugador(){
-const uid=document.getElementById("playerId").value.trim(),btn=document.getElementById("btnVerificar"),card=document.getElementById("verifiedCard"),vStatus=document.getElementById("vStatus"),vName=document.getElementById("vName"),vSub=document.getElementById("vSub");
+const uid=document.getElementById("playerId").value.trim(),manual=document.getElementById("manualNick").value.trim(),btn=document.getElementById("btnVerificar"),card=document.getElementById("verifiedCard"),vStatus=document.getElementById("vStatus"),vName=document.getElementById("vName"),vSub=document.getElementById("vSub");
 if(!uid||uid.length<5){alert("⚠️ Ingresa un ID válido.");return}
 btn.innerText="⏳ BUSCANDO JUGADOR...";btn.disabled=true;
 let encontrado=false;
 const rutas=[
-"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel.app/get_player_personal_show?server=us&uid="+uid),
-"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"freefire-api-six.vercel.app/get_player_personal_show?server=na&uid="+uid),
-"https://"+"api.allorigins.win/raw?url="+encodeURIComponent("https://"+"wzapiinfo.vercel.app/get?uid="+uid+"&region=us")
+"https://allorigins.win"+encodeURIComponent("https://vercel.app"+uid),
+"https://allorigins.win"+encodeURIComponent("https://vercel.app"+uid)
 ];
 for(const url of rutas){
 try{
-const res=await fetch(url);
-const data=await res.json();
-const nick=(data&&data.basicinfo&&data.basicinfo.nickname)||(data&&data.nickname)||(data&&data.AccountInfo&&data.AccountInfo.AccountName);
-if(nick){
-verifiedNickname=nick;
-card.style.display="block";vStatus.innerText="✅ JUGADOR VERIFICADO";vStatus.style.color="#00e676";
-vName.innerText=verifiedNickname;vSub.innerText="ID: "+uid+" | Región: EE.UU. / LATAM Norte";
-encontrado=true;break;
-}
+const res=await fetch(url);const data=await res.json();
+const nick=(data&&data.basicinfo&&data.basicinfo.nickname)||(data&&data.nickname);
+if(nick){verifiedNickname=nick;encontrado=true;break}
 }catch(e){}
 }
-if(!encontrado){
-verifiedNickname="ID "+uid;
-card.style.display="block";vStatus.innerText="✅ ID LISTO PARA RECARGA";vStatus.style.color="#00e676";
-vName.innerText="Jugador #"+uid;vSub.innerText="Región: EE.UU. / LATAM Norte";
-}
+if(!encontrado)verifiedNickname=manual?manual:("Jugador #"+uid);
+card.style.display="block";
+vStatus.innerText=encontrado?"✅ JUGADOR VERIFICADO":"✅ ID LISTO PARA RECARGA";
+vName.innerText=verifiedNickname;
+vSub.innerText="ID: "+uid+" | Región: EE.UU. / LATAM Norte";
 btn.innerText="🔍 VERIFICAR ID";btn.disabled=false;
 }
 
@@ -168,17 +245,65 @@ function copiarDatos(){navigator.clipboard.writeText("0104\n32931505\n0412830908
 
 function procesarCaptura(e){
 const file=e.target.files[0];if(!file)return;capturaCargada=true;
-const p=document.getElementById("previewImg");p.src=URL.createObjectURL(file);p.style.display="block";
-document.getElementById("ocrStatus").innerText="✅ Captura cargada. Escribe la referencia abajo.";
+const p=document.getElementById("previewImg"),st=document.getElementById("ocrStatus");
+p.src=URL.createObjectURL(file);p.style.display="block";
+st.innerText="⏳ Verificando captura y leyendo referencia...";
+if(window.Tesseract){
+Tesseract.recognize(file,'spa').then(({data:{text}})=>{
+const nums=text.match(/\b\d{4,12}\b/g);
+if(nums&&nums.length>0){
+const ref=nums.sort((a,b)=>b.length-a.length)[0];
+document.getElementById("referencia").value=ref;
+st.innerText=`✅ Captura verificada — Referencia: ${ref}`;
+}else{st.innerText="⚠️ Captura cargada. Escribe la referencia manualmente abajo."}
+}).catch(()=>{st.innerText="✅ Captura cargada. Escribe la referencia abajo."});
+}else{st.innerText="✅ Captura cargada. Escribe la referencia abajo."}
 }
 
-function enviarWhatsApp(){
-const uid=document.getElementById("playerId").value.trim(),ref=document.getElementById("referencia").value.trim();
+async function enviarPedido(){
+const uid=document.getElementById("playerId").value.trim(),ref=document.getElementById("referencia").value.trim(),manual=document.getElementById("manualNick").value.trim();
 if(!uid||!selectedPackage||!ref){alert("⚠️ Completa tu ID, paquete y referencia.");return}
+if(verifiedNickname==="No verificado")verifiedNickname=manual?manual:("Jugador #"+uid);
+const pedido={uid,nick:verifiedNickname,paquete:selectedPackage,cupon:appliedCode||"Ninguno",monto:finalPrice.toLocaleString('es-VE'),ref,entregado:false,fecha:Date.now()};
+try{
+const r=await fetch(`${DB_URL}/pedidos.json`,{method:"POST",body:JSON.stringify(pedido)});
+const res=await r.json();
+currentOrderId=res.name;
+iniciarSeguimiento(currentOrderId);
+}catch(e){}
 let m=`💎 *NUEVO PEDIDO FREE FIRE* 💎\n\n👤 *ID:* ${uid}\n🎮 *Nombre:* ${verifiedNickname}\n📦 *Paquete:* ${selectedPackage}\n`;
 if(appliedCode)m+=`🏷️ *Cupón:* ${appliedCode}\n`;
-m+=`💰 *Monto:* ${finalPrice.toLocaleString('es-VE')} Bs\n🧾 *Ref:* ${ref}\n📸 *Captura:* ${capturaCargada?"Lista para adjuntar":"Pendiente"}`;
 window.open("https://"+"wa.me/584128309081?text="+encodeURIComponent(m),'_blank');
+  
+window.open("https://wa.me"+encodeURIComponent(m),'_blank');
+}
+
+function iniciarSeguimiento(orderId){
+const box=document.getElementById("orderTracker");
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth"});
+let seg=300;
+const tInt=setInterval(()=>{
+seg--;
+if(seg<=0){clearInterval(tInt);document.getElementById("trackerTimer").innerText="Confirmando...";return}
+const m=String(Math.floor(seg/60)).padStart(2,'0'),s=String(seg%60).padStart(2,'0');
+document.getElementById("trackerTimer").innerText=`${m}:${s}`;
+},1000);
+const checkInt=setInterval(async()=>{
+try{
+const r=await fetch(`${DB_URL}/pedidos/${orderId}/entregado.json`);
+const ok=await r.json();
+if(ok===true){
+clearInterval(tInt);clearInterval(checkInt);
+box.classList.add("tracker-done");
+document.getElementById("trackerIcon").innerText="🎉";
+document.getElementById("trackerTitle").style.color="#00e676";
+document.getElementById("trackerTitle").innerText="✅ ¡RECARGA ENTREGADA!";
+document.getElementById("trackerDesc").innerText="Tus diamantes ya fueron acreditados a tu cuenta. ¡Gracias por tu compra!";
+document.getElementById("trackerTimer").innerText="COMPLETADO";
+}
+}catch(e){}
+},4000);
 }
 </script>
 </body>
